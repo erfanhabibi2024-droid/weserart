@@ -146,6 +146,7 @@ footer span{color:var(--gold);font-weight:700}
 <section id="ws" class="dark-sec">
   <div class="head">
     <span class="tag" style="color:var(--gold2)">Kreativ werden</span>
+    <h2 style="color:#fff">Workshops & Termine</h2>
 <section id="ws" class="dark-sec">
   <div class="head">
     <span class="tag" style="color:var(--gold2)">Kreativ werden</span>
@@ -185,9 +186,9 @@ footer span{color:var(--gold);font-weight:700}
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Wann hat die Galerie geöffnet? <span>+</span></div>
     <div class="faq-a">Montag – Samstag von 10:00 bis 20:00 Uhr im Weserpark Bremen (Hans-Bredow-Straße 19). Eintritt frei.</div>
   </div>
-  <form class="form" action="3. 3. https://api.web3forms.com/submit" method="POST">
+  <form class="form" onsubmit="sendMail(event, this)">
     <input type="hidden" name="access_key" value="d9a92575-cee3-4452-825e-e8028062f1f2">
-    <input type="hidden" name="subject" value="Neue Frage über WeserArt Galerie">
+    <input type="hidden" name="subject" value="Neue Frage – WeserArt Galerie">
     <h3 style="margin-bottom:14px;color:var(--navy)">Stellen Sie uns Ihre Frage</h3>
     <input type="text" name="name" placeholder="Ihr Name" required>
     <input type="email" name="email" placeholder="Ihre E-Mail-Adresse" required>
@@ -205,7 +206,68 @@ footer span{color:var(--gold);font-weight:700}
     <span class="x-btn" onclick="cls()">&times;</span>
     <span class="tag">Online-Reservierung</span>
     <h3 id="mt" style="margin:8px 0 16px;color:var(--navy)"></h3>
-    <form action="3. 3. https://api.web3forms.com/submit" method="POST">
+    <form onsubmit="sendMail(event, this)">
+      <input type="hidden" name="access_key" value="d9a92575-cee3-4452-825e-e8028062f1f2">
+      <input type="hidden" name="betreff" id="mi">
+      <input type="text" name="name" placeholder="Ihr Name" required>
+      <input type="email" name="email" placeholder="Ihre E-Mail" required>
+      <button type="submit" class="btn-gold" style="width:100%">Verbindlich absenden</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function flt(c,b){
+  document.querySelectorAll('.f-btn').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(x){
+    x.style.display=(c==='all'||x.dataset.c===c)?'flex':'none';
+  });
+}
+function opn(t){
+  document.getElementById('mt').innerText=t;
+  document.getElementById('mi').value=t;
+  document.getElementById('m').style.display='flex';
+}
+function cls(){
+  document.getElementById('m').style.display='none';
+}
+function sendMail(e, form){
+  e.preventDefault();
+  var btn = form.querySelector('button');
+  btn.innerText = 'Wird gesendet...';
+  var url = 'https://' + 'api.web3forms.com' + '/submit';
+  fetch(url, { method: 'POST', body: new FormData(form) })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data.success){
+        alert('Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.');
+        form.reset();
+        cls();
+      } else {
+        alert('Fehler beim Senden. Bitte versuchen Sie es erneut.');
+      }
+      btn.innerText = 'Absenden';
+    })
+    .catch(function(){
+      alert('Netzwerkfehler!');
+      btn.innerText = 'Absenden';
+    });
+}
+</script>
+</body>
+</html>
+
+<footer>
+  © 2026 WeserArt Galerie Bremen • Webdesign & Entwicklung von <span>Erfan Habibi</span>
+</footer>
+
+<div class="modal" id="m" onclick="if(event.target===this)cls()">
+  <div class="m-box">
+    <span class="x-btn" onclick="cls()">&times;</span>
+    <span class="tag">Online-Reservierung</span>
+    <h3 id="mt" style="margin:8px 0 16px;color:var(--navy)"></h3>
+    <form action="https://web3forms.com" method="POST">
       <input type="hidden" name="access_key" value="d9a92575-cee3-4452-825e-e8028062f1f2">
       <input type="hidden" name="betreff" id="mi">
       <input type="text" name="name" placeholder="Ihr Name" required>
