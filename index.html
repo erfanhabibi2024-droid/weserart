@@ -3,375 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeserArt Galerie – Zeitgenössische Kunst | Bremen</title>
+    <title>WeserArt Galerie – Zeitgenössische Kunst, Workshops & Unikate | Bremen</title>
     <style>
         :root {
             --bg-cream: #f7f5f0;
+            --bg-white: #ffffff;
             --bg-dark: #0e0e0e;
-            --bg-card: #161616;
+            --bg-card: #171717;
             --gold: #c9a050;
-            --gold-light: #e5c37b;
-            --text-dark: #141414;
-            --text-light: #f4f4f4;
-            --text-muted: #7a7a7a;
-            --border-light: rgba(0, 0, 0, 0.08);
-            --border-dark: rgba(255, 255, 255, 0.1);
+            --gold-dark: #a37d32;
+            --text-dark: #161616;
+            --text-muted: #666666;
+            --border-light: rgba(0, 0, 0, 0.09);
+            --border-dark: rgba(255, 255, 255, 0.12);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background: var(--bg-cream); color: var(--text-dark); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; overflow-x: hidden; }
+        h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
 
-        body {
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
+        /* Header */
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center; background: rgba(14, 14, 14, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-dark); }
+        .logo { font-family: Georgia, serif; font-size: 1.55rem; color: #fff; text-decoration: none; letter-spacing: 1px; }
+        .logo span { color: var(--gold); font-style: italic; }
+        nav { display: flex; gap: 24px; }
+        nav a { color: #ddd; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.2px; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
 
-        h1, h2, h3, .serif {
-            font-family: Georgia, "Times New Roman", serif;
-            font-weight: normal;
-        }
+        /* Hero */
+        .hero { min-height: 92vh; background: radial-gradient(circle at 80% 35%, rgba(201, 160, 80, 0.2), transparent 45%), linear-gradient(135deg, #090909 0%, #1c1914 100%); color: #fff; display: flex; align-items: center; padding: 120px 6% 70px; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center; width: 100%; }
+        .badge { display: inline-block; padding: 6px 15px; border: 1px solid rgba(201,160,80,0.45); color: var(--gold); font-size: 0.74rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; border-radius: 50px; }
+        .hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.14; margin-bottom: 20px; }
+        .hero h1 em { color: var(--gold); font-style: italic; }
+        .hero p { color: #c2c2c2; font-size: 1.05rem; max-width: 540px; margin-bottom: 34px; }
+        .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
 
-        /* Glass Header */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(14, 14, 14, 0.85);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-dark);
-            transition: all 0.4s ease;
-        }
+        .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #0e0e0e; padding: 14px 28px; text-decoration: none; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; border: none; cursor: pointer; transition: 0.3s; display: inline-block; text-align: center; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(201,160,80,0.3); }
+        .btn-outline { border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 14px 28px; text-decoration: none; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1.2px; transition: 0.3s; }
+        .btn-outline:hover { background: #fff; color: #111; }
 
-        .logo {
-            font-family: Georgia, serif;
-            font-size: 1.65rem;
-            color: #fff;
-            text-decoration: none;
-            letter-spacing: 1.5px;
-        }
+        .hero-frame { padding: 16px; border: 1px solid rgba(201,160,80,0.35); background: rgba(255,255,255,0.02); }
+        .hero-art { height: 400px; background: linear-gradient(45deg, #1b1712, #4d3921, #c9a050, #121212); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; position: relative; }
 
-        .logo span {
-            color: var(--gold);
-            font-style: italic;
-        }
+        .ticker { background: var(--gold); color: #0e0e0e; padding: 12px 5%; text-align: center; font-weight: 700; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; }
 
-        nav {
-            display: flex;
-            gap: 32px;
-        }
+        section { padding: 95px 6%; }
+        .sec-head { text-align: center; max-width: 660px; margin: 0 auto 55px; }
+        .sec-head span { color: var(--gold); text-transform: uppercase; letter-spacing: 2.5px; font-size: 0.78rem; font-weight: 700; }
+        .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 10px 0 14px; }
+        .sec-head p { color: var(--text-muted); }
 
-        nav a {
-            color: #ddd;
-            text-decoration: none;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            position: relative;
-            transition: color 0.3s;
-        }
+        /* Filter & Artworks with Prices */
+        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+        .f-btn { padding: 9px 20px; border: 1px solid var(--border-light); background: #fff; cursor: pointer; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; transition: 0.3s; }
+        .f-btn.active, .f-btn:hover { background: var(--bg-dark); color: #fff; border-color: var(--bg-dark); }
 
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: width 0.3s ease;
-        }
+        .art-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 30px; }
+        .art-card { background: #fff; border: 1px solid var(--border-light); transition: 0.35s; display: flex; flex-direction: column; }
+        .art-card:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .art-visual { height: 270px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .v1 { background: linear-gradient(135deg, #22303c, #c9a050, #ebd9b4); }
+        .v2 { background: linear-gradient(135deg, #181818, #4b3a28, #d4af37); }
+        .v3 { background: linear-gradient(135deg, #2e4033, #7c9082, #f2efe9); }
+        .v4 { background: linear-gradient(135deg, #421919, #9c4327, #e5b578); }
+        .shape { width: 120px; height: 120px; border: 2px solid rgba(255,255,255,0.65); border-radius: 50%; transition: 0.5s; }
+        .art-card:hover .shape { transform: scale(1.2) rotate(20deg); }
+        .status-tag { position: absolute; top: 14px; left: 14px; background: rgba(14,14,14,0.88); color: #fff; padding: 4px 11px; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; }
+        .price-tag { position: absolute; bottom: 14px; right: 14px; background: var(--gold); color: #0e0e0e; padding: 6px 14px; font-weight: 700; font-size: 0.95rem; }
 
-        nav a:hover {
-            color: var(--gold);
-        }
+        .art-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .art-body h3 { font-size: 1.4rem; margin-bottom: 4px; }
+        .artist-name { color: var(--gold-dark); font-size: 0.86rem; font-weight: 600; margin-bottom: 10px; }
+        .specs { font-size: 0.84rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 10px; margin: 12px 0 18px; }
 
-        nav a:hover::after {
-            width: 100%;
-        }
+        /* Workshops Section */
+        .dark-sec { background: var(--bg-dark); color: #fff; }
+        .ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
+        .ws-card { background: var(--bg-card); border: 1px solid var(--border-dark); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+        .ws-date { color: var(--gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+        .ws-card h3 { font-size: 1.45rem; margin-bottom: 12px; }
+        .ws-card p { color: #aaa; font-size: 0.92rem; margin-bottom: 18px; }
+        .ws-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: #ddd; border-top: 1px solid var(--border-dark); padding-top: 14px; margin-bottom: 20px; }
 
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            background: radial-gradient(circle at 75% 40%, rgba(201, 160, 80, 0.18), transparent 45%),
-                        linear-gradient(135deg, #0a0a0a 0%, #1a1815 100%);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            padding: 130px 7% 80px;
-            position: relative;
-        }
+        /* FAQ & Ask Question */
+        .faq-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: start; }
+        .faq-item { background: #fff; border: 1px solid var(--border-light); margin-bottom: 14px; }
+        .faq-q { padding: 18px 22px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-a { padding: 0 22px 18px; color: var(--text-muted); font-size: 0.94rem; display: none; border-top: 1px solid var(--border-light); padding-top: 12px; }
+        .faq-item.open .faq-a { display: block; }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 60px;
-            align-items: center;
-            width: 100%;
-        }
+        .ask-box { background: #fff; padding: 36px; border: 1px solid var(--border-light); box-shadow: 0 15px 35px rgba(0,0,0,0.04); }
+        .ask-box h3 { font-size: 1.6rem; margin-bottom: 10px; }
+        .ask-box input, .ask-box select, .ask-box textarea { width: 100%; padding: 13px; margin-bottom: 14px; border: 1px solid #ddd; background: var(--bg-cream); font-family: inherit; font-size: 0.92rem; }
 
-        .hero-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border: 1px solid rgba(201, 160, 80, 0.4);
-            color: var(--gold);
-            font-size: 0.75rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-            border-radius: 50px;
-        }
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; padding: 18px; }
+        .modal-box { background: #fff; max-width: 480px; width: 100%; padding: 34px; position: relative; }
+        .close-btn { position: absolute; top: 12px; right: 18px; font-size: 1.7rem; cursor: pointer; }
+        .modal-box input, .modal-box textarea { width: 100%; padding: 12px; margin-bottom: 14px; border: 1px solid #ccc; }
 
-        .hero h1 {
-            font-size: clamp(2.6rem, 5vw, 4.5rem);
-            line-height: 1.12;
-            margin-bottom: 24px;
-            letter-spacing: -0.5px;
-        }
-
-        .hero h1 em {
-            color: var(--gold);
-            font-style: italic;
-        }
-
-        .hero p {
-            color: #b8b8b8;
-            font-size: 1.1rem;
-            max-width: 540px;
-            margin-bottom: 38px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold), #a67c32);
-            color: #0e0e0e;
-            padding: 15px 34px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: inline-block;
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(201, 160, 80, 0.3);
-        }
-
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
-            padding: 15px 34px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            transition: 0.3s;
-        }
-
-        .btn-glass:hover {
-            background: #fff;
-            color: #0e0e0e;
-        }
-
-        /* Artistic Frame in Hero */
-        .hero-art-frame {
-            position: relative;
-            padding: 18px;
-            border: 1px solid rgba(201, 160, 80, 0.35);
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .hero-canvas {
-            height: 440px;
-            background: linear-gradient(45deg, #1f1b16, #3d2e1e, #c9a050, #161616);
-            background-size: 300% 300%;
-            animation: gradientFlow 10s ease infinite;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 30px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-canvas::before {
-            content: '';
-            position: absolute;
-            width: 240px;
-            height: 240px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
-            top: -40px;
-            right: -40px;
-        }
-
-        @keyframes gradientFlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* Marquee / Stats */
-        .marquee-bar {
-            background: var(--gold);
-            color: #0e0e0e;
-            padding: 14px 0;
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-align: center;
-        }
-
-        /* Sections */
-        section {
-            padding: 110px 7%;
-        }
-
-        .sec-title {
-            text-align: center;
-            max-width: 680px;
-            margin: 0 auto 70px;
-        }
-
-        .sec-title span {
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
-        .sec-title h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin: 12px 0 16px;
-        }
-
-        .sec-title p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-        }
-
-        /* Luxury Cards Grid */
-        .collection-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 35px;
-        }
-
-        .luxury-card {
-            background: #fff;
-            border: 1px solid var(--border-light);
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            cursor: pointer;
-            position: relative;
-        }
-
-        .luxury-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.09);
-        }
-
-        .art-preview {
-            height: 310px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .art-1 { background: linear-gradient(135deg, #2c3e50, #c9a050, #e6d5b8); }
-        .art-2 { background: linear-gradient(135deg, #1a1a1a, #4a3b2c, #d4af37); }
-        .art-3 { background: linear-gradient(135deg, #3b4d3b, #8f9e8b, #f2efe9); }
-        .art-4 { background: linear-gradient(135deg, #4a1c1c, #9e472a, #e8b87d); }
-
-        .art-shape {
-            width: 140px;
-            height: 140px;
-            border: 2px solid rgba(255,255,255,0.6);
-            border-radius: 50%;
-            transition: transform 0.6s ease;
-        }
-
-        .luxury-card:hover .art-shape {
-            transform: scale(1.25) rotate(25deg);
-        }
-
-        .card-tag {
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            background: rgba(14, 14, 14, 0.85);
-            color: #fff;
-            padding: 5px 12px;
-            font-size: 0.72rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .card-details {
-            padding: 28px;
-        }
-
-        .card-details h3 {
-            font-size: 1.45rem;
-            margin-bottom: 6px;
-        }
-
-        .card-artist {
-            color: var(--gold);
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .card-spec {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-light);
-            padding-top: 12px;
-            margin-top: 12px;
-        }
-
-        /* Dark Experience Section */
-        .dark-section {
-            background: var(--bg-dark);
-            color: var(--text-light);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        .feature-box p { color: #999; font-size: 0.95rem; }
-        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-        .contact-form { background: #fff; padding: 45px; border: 1px solid var(--border-light); }
-        .contact-form input, .contact-form textarea { width: 100%; padding: 15px; margin-bottom: 18px; border: 1px solid #ddd; background: var(--bg-cream); }
-        footer { background: #080808; color: #777; padding: 35px 7%; display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 0.85rem; }
+        footer { background: #080808; color: #777; padding: 30px 6%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.84rem; border-top: 1px solid #1c1c1c; }
         footer span { color: var(--gold); font-weight: 600; }
-        @media (max-width: 900px) { .hero-grid, .contact-wrap { grid-template-columns: 1fr; } nav { display: none; } }
+
+        @media (max-width: 880px) {
+            .hero-grid, .faq-grid { grid-template-columns: 1fr; }
+            nav { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -379,122 +118,14 @@
 <header>
     <a href="#" class="logo">Weser<span>Art</span> Galerie</a>
     <nav>
-        <a href="#kollektion">Kollektion</a>
-        <a href="#erlebnis">Galerie-Erlebnis</a>
-        <a href="#kontakt">Besuch & Kontakt</a>
+        <a href="#kunstwerke">Kunstwerke & Preise</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#fragen">Fragen & Kontakt</a>
     </nav>
 </header>
 
 <section class="hero">
     <div class="hero-grid">
         <div>
-            <span class="hero-badge">Weserpark Bremen • Seit 2018</span>
-            <h1>Kunst, die Räume <em>verwandelt.</em></h1>
-            <p>Über 35 Künstlerinnen und Künstler präsentieren zeitgenössische Malerei, Skulpturen und Unikate in einer der lebendigsten Galerien Bremens.</p>
-            <div class="hero-actions">
-                <a href="#kollektion" class="btn-gold">Kollektion entdecken</a>
-                <a href="#kontakt" class="btn-glass">Termin vereinbaren</a>
-            </div>
-        </div>
-        <div class="hero-art-frame">
-            <div class="hero-canvas">
-                <span style="color:var(--gold); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase;">Aktuelle Ausstellung</span>
-                <h3 style="font-size:1.8rem; margin:6px 0;">„Gold & Struktur“</h3>
-                <p style="font-size:0.9rem; margin:0; color:#ddd;">WeserArt Edition • Bremen</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="marquee-bar">
-    35+ Künstler • 250+ Originale Unikate • Live-Painting jeden Samstag • Eintritt Frei im Weserpark Bremen
-</div>
-
-<section id="kollektion">
-    <div class="sec-title">
-        <span>Kuratierte Werke</span>
-        <h2>Ausgewählte Kunstwerke</h2>
-        <p>Jedes Werk ist ein handsigniertes Unikat und direkt in der WeserArt Galerie erhältlich.</p>
-    </div>
-    <div class="collection-grid">
-        <div class="luxury-card">
-            <div class="art-preview art-1"><span class="card-tag">Malerei</span><div class="art-shape"></div></div>
-            <div class="card-details">
-                <h3>Horizont in Gold</h3>
-                <div class="card-artist">Künstlerkollektiv Bremen</div>
-                <p style="font-size:0.9rem; color:#555;">Ausdrucksstarke Komposition aus Acryl und feinen Goldpigmenten.</p>
-                <div class="card-spec">Acryl auf Leinwand • 120 × 100 cm</div>
-            </div>
-        </div>
-        <div class="luxury-card">
-            <div class="art-preview art-2"><span class="card-tag">Skulptur</span><div class="art-shape"></div></div>
-            <div class="card-details">
-                <h3>Monolith Nr. 7</h3>
-                <div class="card-artist">Atelier Nord</div>
-                <p style="font-size:0.9rem; color:#555;">Handgefertigte Skulptur mit spannendem Kontrast aus Licht und Schatten.</p>
-                <div class="card-spec">Bronze & Naturstein • Höhe 75 cm</div>
-            </div>
-        </div>
-        <div class="luxury-card">
-            <div class="art-preview art-3"><span class="card-tag">Mixed Media</span><div class="art-shape"></div></div>
-            <div class="card-details">
-                <h3>Nordische Stille</h3>
-                <div class="card-artist">Edition Weserpark</div>
-                <p style="font-size:0.9rem; color:#555;">Harmonische Farbverläufe inspiriert von der norddeutschen Landschaft.</p>
-                <div class="card-spec">Mischtechnik • 100 × 80 cm</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="erlebnis" class="dark-section">
-    <div class="sec-title">
-        <span>Mehr als eine Ausstellung</span>
-        <h2>Das WeserArt Erlebnis</h2>
-        <p style="color:#aaa;">Kunst zum Anfassen, Verstehen und Mitnehmen – mitten in Bremen.</p>
-    </div>
-    <div class="features-grid">
-        <div class="feature-box">
-            <div class="feature-num">01</div>
-            <h3>35+ Künstler vor Ort</h3>
-            <p>Lernen Sie die Menschen hinter den Kunstwerken persönlich kennen und erfahren Sie die Geschichten zu jedem Bild.</p>
-        </div>
-        <div class="feature-box">
-            <div class="feature-num">02</div>
-            <h3>Live-Painting Samstags</h3>
-            <p>Jeden Samstag von 11:00 bis 17:00 Uhr entstehen neue Werke direkt vor den Augen der Besucher.</p>
-        </div>
-        <div class="feature-box">
-            <div class="feature-num">03</div>
-            <h3>Kunstberatung & Verkauf</h3>
-            <p>Wir beraten Sie gerne bei der Auswahl des passenden Kunstwerks für Ihr Zuhause oder Ihr Unternehmen.</p>
-        </div>
-    </div>
-</section>
-
-<section id="kontakt">
-    <div class="contact-wrap">
-        <div>
-            <span style="color:var(--gold); text-transform:uppercase; letter-spacing:2px; font-size:0.8rem; font-weight:700;">Besuchen Sie uns</span>
-            <h2 style="font-size:2.4rem; margin:10px 0 18px;">Kontakt & Öffnungszeiten</h2>
-            <p style="color:var(--text-muted); margin-bottom:20px;">Wir freuen uns auf Ihren Besuch in der WeserArt Galerie im Weserpark Bremen.</p>
-            <p style="margin-bottom:12px;"><strong>Adresse:</strong><br>WeserArt Galerie • Hans-Bredow-Straße 19, 28307 Bremen</p>
-            <p><strong>Öffnungszeiten:</strong><br>Montag – Samstag: 10:00 – 20:00 Uhr (Eintritt frei)</p>
-        </div>
-        <form class="contact-form" onsubmit="event.preventDefault(); alert('Vielen Dank! Ihre Anfrage wurde gesendet.');">
-            <h3 style="margin-bottom:18px; font-size:1.5rem;">Nachricht senden</h3>
-            <input type="text" placeholder="Ihr Name" required>
-            <input type="email" placeholder="Ihre E-Mail-Adresse" required>
-            <textarea rows="4" placeholder="Ihre Nachricht..." required></textarea>
-            <button type="submit" class="btn-gold" style="width:100%;">Anfrage absenden</button>
-        </form>
-    </div>
-</section>
-
-<footer>
-    <div>© 2026 WeserArt Galerie Bremen • Impressum & Datenschutz</div>
-    <div>Webdesign & Entwicklung von <span>Erfan Habibi</span></div>
-</footer>
-
-</body>
-</html>
+            <span class="badge">Weserpark Bremen • Kunst, Kurse & Unikate</span>
+            <h1>Zeitgenössische Kunst <em>entdecken & erleben.</em></h1>
