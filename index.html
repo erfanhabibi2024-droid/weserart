@@ -1,131 +1,236 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeserArt Galerie – Zeitgenössische Kunst, Workshops & Unikate | Bremen</title>
-    <style>
-        :root {
-            --bg-cream: #f7f5f0;
-            --bg-white: #ffffff;
-            --bg-dark: #0e0e0e;
-            --bg-card: #171717;
-            --gold: #c9a050;
-            --gold-dark: #a37d32;
-            --text-dark: #161616;
-            --text-muted: #666666;
-            --border-light: rgba(0, 0, 0, 0.09);
-            --border-dark: rgba(255, 255, 255, 0.12);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeserArt Galerie – Exklusive Kunst & Workshops | Bremen</title>
+<style>
+:root{--cream:#f9f7f2;--navy:#09172b;--emerald:#0f382f;--gold:#d4af37;--gold2:#f0d478;--text:#141821;--muted:#5a6475;--line:#e4dfd3}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { background: var(--bg-cream); color: var(--text-dark); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; overflow-x: hidden; }
-        h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
+header{position:fixed;top:0;width:100%;z-index:99;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(9,23,43,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.3)}
+.logo{font-size:1.6rem;color:#fff;text-decoration:none;letter-spacing:1px}
+.logo span{color:var(--gold);font-style:italic}
+nav{display:flex;gap:20px}
+nav a{color:#e6eef8;text-decoration:none;font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;transition:.3s}
+nav a:hover{color:var(--gold)}
 
-        /* Header */
-        header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center; background: rgba(14, 14, 14, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-dark); }
-        .logo { font-family: Georgia, serif; font-size: 1.55rem; color: #fff; text-decoration: none; letter-spacing: 1px; }
-        .logo span { color: var(--gold); font-style: italic; }
-        nav { display: flex; gap: 24px; }
-        nav a { color: #ddd; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.2px; transition: 0.3s; }
-        nav a:hover { color: var(--gold); }
+.hero{min-height:90vh;background:radial-gradient(circle at 80% 25%,rgba(212,175,55,.25),transparent 45%),linear-gradient(140deg,var(--navy) 0%,var(--emerald) 100%);color:#fff;display:flex;align-items:center;padding:110px 6% 60px;text-align:center}
+.hero-in{max-width:720px;margin:0 auto}
+.pill{display:inline-block;padding:6px 18px;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.1);color:var(--gold2);font-size:.74rem;letter-spacing:2.2px;text-transform:uppercase;border-radius:50px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.12;margin-bottom:18px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:#d5dfec;font-size:1.05rem;margin-bottom:32px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-        /* Hero */
-        .hero { min-height: 92vh; background: radial-gradient(circle at 80% 35%, rgba(201, 160, 80, 0.2), transparent 45%), linear-gradient(135deg, #090909 0%, #1c1914 100%); color: #fff; display: flex; align-items: center; padding: 120px 6% 70px; }
-        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center; width: 100%; }
-        .badge { display: inline-block; padding: 6px 15px; border: 1px solid rgba(201,160,80,0.45); color: var(--gold); font-size: 0.74rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; border-radius: 50px; }
-        .hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.14; margin-bottom: 20px; }
-        .hero h1 em { color: var(--gold); font-style: italic; }
-        .hero p { color: #c2c2c2; font-size: 1.05rem; max-width: 540px; margin-bottom: 34px; }
-        .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-gold{background:linear-gradient(135deg,var(--gold2),#b58924);color:var(--navy);padding:14px 28px;text-decoration:none;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:1.2px;border:none;border-radius:6px;cursor:pointer;display:inline-block;box-shadow:0 8px 24px rgba(212,175,55,.3);transition:.3s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(212,175,55,.45)}
+.btn-out{border:1px solid rgba(255,255,255,.45);color:#fff;padding:13px 28px;text-decoration:none;font-size:.8rem;text-transform:uppercase;letter-spacing:1.2px;border-radius:6px;background:rgba(255,255,255,.05);transition:.3s}
+.btn-out:hover{background:#fff;color:var(--navy)}
 
-        .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #0e0e0e; padding: 14px 28px; text-decoration: none; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; border: none; cursor: pointer; transition: 0.3s; display: inline-block; text-align: center; }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(201,160,80,0.3); }
-        .btn-outline { border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 14px 28px; text-decoration: none; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1.2px; transition: 0.3s; }
-        .btn-outline:hover { background: #fff; color: #111; }
+.bar{background:var(--emerald);color:var(--gold2);text-align:center;padding:13px 4%;font-size:.76rem;letter-spacing:1.8px;text-transform:uppercase;border-top:1px solid rgba(212,175,55,.3);border-bottom:1px solid rgba(212,175,55,.3)}
 
-        .hero-frame { padding: 16px; border: 1px solid rgba(201,160,80,0.35); background: rgba(255,255,255,0.02); }
-        .hero-art { height: 400px; background: linear-gradient(45deg, #1b1712, #4d3921, #c9a050, #121212); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; position: relative; }
+section{padding:75px 6%}
+.head{text-align:center;max-width:600px;margin:0 auto 44px}
+.tag{color:var(--emerald);font-size:.75rem;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;display:block}
+.head h2{font-size:2.3rem;margin:6px 0 10px;color:var(--navy)}
+.head p{color:var(--muted);font-size:.96rem}
 
-        .ticker { background: var(--gold); color: #0e0e0e; padding: 12px 5%; text-align: center; font-weight: 700; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; }
+.filters{display:flex;justify-content:center;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+.f-btn{padding:9px 20px;border:1px solid var(--line);background:#fff;font-size:.76rem;text-transform:uppercase;font-weight:700;cursor:pointer;border-radius:5px;color:var(--navy);transition:.3s}
+.f-btn.active,.f-btn:hover{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
 
-        section { padding: 95px 6%; }
-        .sec-head { text-align: center; max-width: 660px; margin: 0 auto 55px; }
-        .sec-head span { color: var(--gold); text-transform: uppercase; letter-spacing: 2.5px; font-size: 0.78rem; font-weight: 700; }
-        .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 10px 0 14px; }
-        .sec-head p { color: var(--text-muted); }
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 14px 35px rgba(9,23,43,.07);display:flex;flex-direction:column;justify-content:space-between;transition:.35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 45px rgba(9,23,43,.13)}
+.art{height:220px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.a1{background:radial-gradient(circle at 25% 30%,var(--gold2),#b88922 45%,var(--navy) 95%)}
+.a2{background:radial-gradient(circle at 75% 25%,#40916c,var(--emerald) 50%,var(--navy) 95%)}
+.a3{background:radial-gradient(circle at 35% 70%,#48cae4,#1d3557 50%,var(--emerald) 95%)}
+.ring{width:100px;height:100px;border:1.5px solid rgba(255,255,255,.65);border-radius:50%;box-shadow:0 0 35px rgba(255,255,255,.2)}
 
-        /* Filter & Artworks with Prices */
-        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
-        .f-btn { padding: 9px 20px; border: 1px solid var(--border-light); background: #fff; cursor: pointer; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; transition: 0.3s; }
-        .f-btn.active, .f-btn:hover { background: var(--bg-dark); color: #fff; border-color: var(--bg-dark); }
+.badge{position:absolute;top:14px;left:14px;background:rgba(9,23,43,.88);color:#fff;padding:5px 12px;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;border-radius:4px}
+.price{position:absolute;bottom:14px;right:14px;background:var(--navy);color:var(--gold);padding:6px 14px;font-weight:700;font-size:.95rem;border:1px solid var(--gold);border-radius:5px}
 
-        .art-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 30px; }
-        .art-card { background: #fff; border: 1px solid var(--border-light); transition: 0.35s; display: flex; flex-direction: column; }
-        .art-card:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-        .art-visual { height: 270px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .v1 { background: linear-gradient(135deg, #22303c, #c9a050, #ebd9b4); }
-        .v2 { background: linear-gradient(135deg, #181818, #4b3a28, #d4af37); }
-        .v3 { background: linear-gradient(135deg, #2e4033, #7c9082, #f2efe9); }
-        .v4 { background: linear-gradient(135deg, #421919, #9c4327, #e5b578); }
-        .shape { width: 120px; height: 120px; border: 2px solid rgba(255,255,255,0.65); border-radius: 50%; transition: 0.5s; }
-        .art-card:hover .shape { transform: scale(1.2) rotate(20deg); }
-        .status-tag { position: absolute; top: 14px; left: 14px; background: rgba(14,14,14,0.88); color: #fff; padding: 4px 11px; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; }
-        .price-tag { position: absolute; bottom: 14px; right: 14px; background: var(--gold); color: #0e0e0e; padding: 6px 14px; font-weight: 700; font-size: 0.95rem; }
+.c-body{padding:24px}
+.c-body h3{font-size:1.45rem;color:var(--navy);margin-bottom:4px}
+.artist{color:var(--emerald);font-size:.84rem;font-weight:600;margin-bottom:8px}
+.spec{font-size:.84rem;color:var(--muted);border-top:1px solid #eee;padding-top:10px;margin:10px 0 18px}
 
-        .art-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .art-body h3 { font-size: 1.4rem; margin-bottom: 4px; }
-        .artist-name { color: var(--gold-dark); font-size: 0.86rem; font-weight: 600; margin-bottom: 10px; }
-        .specs { font-size: 0.84rem; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 10px; margin: 12px 0 18px; }
+.dark-sec{background:linear-gradient(155deg,var(--navy) 0%,var(--emerald) 100%);color:#fff}
+.ws{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(212,175,55,.35);padding:28px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+.ws:hover{border-color:var(--gold)}
+.ws h3{font-size:1.45rem;margin:8px 0 12px;color:#fff}
+.ws p{color:#d8e3ef;font-size:.92rem;margin-bottom:20px}
 
-        /* Workshops Section */
-        .dark-sec { background: var(--bg-dark); color: #fff; }
-        .ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
-        .ws-card { background: var(--bg-card); border: 1px solid var(--border-dark); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
-        .ws-date { color: var(--gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
-        .ws-card h3 { font-size: 1.45rem; margin-bottom: 12px; }
-        .ws-card p { color: #aaa; font-size: 0.92rem; margin-bottom: 18px; }
-        .ws-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: #ddd; border-top: 1px solid var(--border-dark); padding-top: 14px; margin-bottom: 20px; }
+.faq{background:#fff;border:1px solid var(--line);padding:18px;margin-bottom:12px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.faq-q{font-weight:700;cursor:pointer;display:flex;justify-content:space-between;color:var(--navy)}
+.faq-a{color:var(--muted);font-size:.9rem;margin-top:10px;display:none}
+.faq.open .faq-a{display:block}
 
-        /* FAQ & Ask Question */
-        .faq-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: start; }
-        .faq-item { background: #fff; border: 1px solid var(--border-light); margin-bottom: 14px; }
-        .faq-q { padding: 18px 22px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .faq-a { padding: 0 22px 18px; color: var(--text-muted); font-size: 0.94rem; display: none; border-top: 1px solid var(--border-light); padding-top: 12px; }
-        .faq-item.open .faq-a { display: block; }
+.form{background:#fff;padding:30px;border:1px solid var(--line);border-radius:10px;margin-top:26px;box-shadow:0 12px 30px rgba(9,23,43,.06)}
+input,textarea{width:100%;padding:13px;margin-bottom:13px;border:1px solid #d5cfc2;background:var(--cream);border-radius:6px;font-family:inherit;font-size:.95rem}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 
-        .ask-box { background: #fff; padding: 36px; border: 1px solid var(--border-light); box-shadow: 0 15px 35px rgba(0,0,0,0.04); }
-        .ask-box h3 { font-size: 1.6rem; margin-bottom: 10px; }
-        .ask-box input, .ask-box select, .ask-box textarea { width: 100%; padding: 13px; margin-bottom: 14px; border: 1px solid #ddd; background: var(--bg-cream); font-family: inherit; font-size: 0.92rem; }
+footer{background:#050d1a;color:#9ab;text-align:center;padding:28px 5%;font-size:.82rem;border-top:1px solid rgba(212,175,55,.25)}
+footer span{color:var(--gold);font-weight:700}
 
-        /* Modal */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; padding: 18px; }
-        .modal-box { background: #fff; max-width: 480px; width: 100%; padding: 34px; position: relative; }
-        .close-btn { position: absolute; top: 12px; right: 18px; font-size: 1.7rem; cursor: pointer; }
-        .modal-box input, .modal-box textarea { width: 100%; padding: 12px; margin-bottom: 14px; border: 1px solid #ccc; }
-
-        footer { background: #080808; color: #777; padding: 30px 6%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.84rem; border-top: 1px solid #1c1c1c; }
-        footer span { color: var(--gold); font-weight: 600; }
-
-        @media (max-width: 880px) {
-            .hero-grid, .faq-grid { grid-template-columns: 1fr; }
-            nav { display: none; }
-        }
-    </style>
+.modal{display:none;position:fixed;inset:0;background:rgba(5,13,26,.88);backdrop-filter:blur(6px);z-index:999;justify-content:center;align-items:center;padding:16px}
+.m-box{background:#fff;padding:30px;max-width:430px;width:100%;border-radius:10px;position:relative;border-top:5px solid var(--gold);box-shadow:0 25px 60px rgba(0,0,0,.4)}
+.x-btn{position:absolute;top:12px;right:18px;font-size:1.8rem;cursor:pointer;color:var(--navy);font-weight:bold}
+</style>
 </head>
 <body>
 
 <header>
-    <a href="#" class="logo">Weser<span>Art</span> Galerie</a>
-    <nav>
-        <a href="#kunstwerke">Kunstwerke & Preise</a>
-        <a href="#workshops">Workshops</a>
-        <a href="#fragen">Fragen & Kontakt</a>
-    </nav>
+  <a href="#" class="logo">Weser<span>Art</span> Galerie</a>
+  <nav>
+    <a href="#art">Werke</a>
+    <a href="#ws">Workshops</a>
+    <a href="#faq">Kontakt</a>
+  </nav>
 </header>
 
-<section class="hero">
-    <div class="hero-grid">
-        <div>
-            <span class="badge">Weserpark Bremen • Kunst, Kurse & Unikate</span>
-            <h1>Zeitgenössische Kunst <em>entdecken & erleben.</em></h1>
+<div class="hero">
+  <div class="hero-in">
+    <span class="pill">Weserpark Bremen • Exklusive Galerie</span>
+    <h1>Zeitgenössische Kunst <em>entdecken & erleben.</em></h1>
+    <p>Originale Unikate von über 35 Künstlern, kreative Workshops zum Mitmachen und persönliche Beratung mitten in Bremen.</p>
+    <div class="btns">
+      <a href="#art" class="btn-gold">Kunstwerke & Preise</a>
+      <a href="#ws" class="btn-out">Workshop buchen</a>
+    </div>
+  </div>
+</div>
+
+<div class="bar">35+ Künstler • Handsignierte Unikate • Workshops • Eintritt Frei im Weserpark</div>
+
+<section id="art">
+  <div class="head">
+    <span class="tag">Kuratierte Kollektion</span>
+    <h2>Kunstwerke & Preise</h2>
+    <p>Reservieren Sie Ihr Lieblingswerk unverbindlich zur Besichtigung in der Galerie.</p>
+  </div>
+  <div class="filters">
+    <button class="f-btn active" onclick="flt('all',this)">Alle Werke</button>
+    <button class="f-btn" onclick="flt('malerei',this)">Malerei</button>
+    <button class="f-btn" onclick="flt('skulptur',this)">Skulpturen</button>
+  </div>
+  <div class="grid">
+    <div class="card" data-c="malerei">
+      <div class="art a1"><span class="badge">Unikat</span><div class="ring"></div><span class="price">890 €</span></div>
+      <div class="c-body">
+        <div><h3>Goldener Horizont</h3><div class="artist">Künstlerkollektiv Bremen</div><div class="spec">Acryl & 24k Blattgold • 120 × 100 cm</div></div>
+        <button type="button" class="btn-gold" style="width:100%" onclick="opn('Reservierung: Goldener Horizont (890 €)')">Werk reservieren</button>
+      </div>
+    </div>
+    <div class="card" data-c="skulptur">
+      <div class="art a2"><span class="badge">Skulptur</span><div class="ring" style="border-radius:12px"></div><span class="price">1.250 €</span></div>
+      <div class="c-body">
+        <div><h3>Smaragd & Bronze</h3><div class="artist">Atelier Nord</div><div class="spec">Bronzeguss auf Granit • Höhe 65 cm</div></div>
+        <button type="button" class="btn-gold" style="width:100%" onclick="opn('Reservierung: Smaragd & Bronze (1.250 €)')">Werk reservieren</button>
+      </div>
+    </div>
+    <div class="card" data-c="malerei">
+      <div class="art a3"><span class="badge">Neu</span><div class="ring"></div><span class="price">690 €</span></div>
+      <div class="c-body">
+        <div><h3>Weserblau & Licht</h3><div class="artist">Edition Weserpark</div><div class="spec">Öl auf Leinwand • 100 × 80 cm</div></div>
+        <button type="button" class="btn-gold" style="width:100%" onclick="opn('Reservierung: Weserblau & Licht (690 €)')">Werk reservieren</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ws" class="dark-sec">
+  <div class="head">
+    <span class="tag" style="color:var(--gold2)">Kreativ werden</span>
+<section id="ws" class="dark-sec">
+  <div class="head">
+    <span class="tag" style="color:var(--gold2)">Kreativ werden</span>
+    <h2 style="color:#fff">Workshops & Termine</h2>
+    <p style="color:#d8e3ef">Melden Sie sich direkt online für unsere kommenden Kurse an.</p>
+  </div>
+  <div class="grid">
+    <div class="ws">
+      <div>
+        <span class="tag" style="color:var(--gold)">Sa, 16. Jan 2027 • 14:00 Uhr</span>
+        <h3>Abstrakte Acryl- & Goldmalerei</h3>
+        <p>Inklusive großer Leinwand & Materialien • Beitrag: 65 € (Noch 4 Plätze frei)</p>
+      </div>
+      <button type="button" class="btn-gold" onclick="opn('Workshop-Anmeldung: Abstrakte Acrylmalerei (16. Jan)')">Jetzt anmelden</button>
+    </div>
+    <div class="ws">
+      <div>
+        <span class="tag" style="color:var(--gold)">Sa, 23. Jan 2027 • 11:00 Uhr</span>
+        <h3>Aquarell & Urban Sketching</h3>
+        <p>Für Einsteiger & Fortgeschrittene • Beitrag: 49 € (Inkl. Material)</p>
+      </div>
+      <button type="button" class="btn-gold" onclick="opn('Workshop-Anmeldung: Aquarell & Sketching (23. Jan)')">Jetzt anmelden</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="head">
+    <span class="tag">Service & Beratung</span>
+    <h2>Häufige Fragen & Kontakt</h2>
+  </div>
+  <div class="faq open">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Kann ich ein Kunstwerk reservieren? <span>+</span></div>
+    <div class="faq-a">Ja, wir halten Ihr Wunschbild 48 Stunden unverbindlich in der WeserArt Galerie im Weserpark zurück.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Wann hat die Galerie geöffnet? <span>+</span></div>
+    <div class="faq-a">Montag – Samstag von 10:00 bis 20:00 Uhr im Weserpark Bremen (Hans-Bredow-Straße 19). Eintritt frei.</div>
+  </div>
+  <form class="form" action="3. 3. https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="d9a92575-cee3-4452-825e-e8028062f1f2">
+    <input type="hidden" name="subject" value="Neue Frage über WeserArt Galerie">
+    <h3 style="margin-bottom:14px;color:var(--navy)">Stellen Sie uns Ihre Frage</h3>
+    <input type="text" name="name" placeholder="Ihr Name" required>
+    <input type="email" name="email" placeholder="Ihre E-Mail-Adresse" required>
+    <textarea name="message" rows="3" placeholder="Ihre Frage zu einem Kunstwerk oder Workshop..." required></textarea>
+    <button type="submit" class="btn-gold" style="width:100%">Frage absenden</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 WeserArt Galerie Bremen • Webdesign & Entwicklung von <span>Erfan Habibi</span>
+</footer>
+
+<div class="modal" id="m" onclick="if(event.target===this)cls()">
+  <div class="m-box">
+    <span class="x-btn" onclick="cls()">&times;</span>
+    <span class="tag">Online-Reservierung</span>
+    <h3 id="mt" style="margin:8px 0 16px;color:var(--navy)"></h3>
+    <form action="3. 3. https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="d9a92575-cee3-4452-825e-e8028062f1f2">
+      <input type="hidden" name="betreff" id="mi">
+      <input type="text" name="name" placeholder="Ihr Name" required>
+      <input type="email" name="email" placeholder="Ihre E-Mail" required>
+      <button type="submit" class="btn-gold" style="width:100%">Verbindlich absenden</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function flt(c,b){
+  document.querySelectorAll('.f-btn').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(x){
+    x.style.display=(c==='all'||x.dataset.c===c)?'flex':'none';
+  });
+}
+function opn(t){
+  document.getElementById('mt').innerText=t;
+  document.getElementById('mi').value=t;
+  document.getElementById('m').style.display='flex';
+}
+function cls(){
+  document.getElementById('m').style.display='none';
+}
+</script>
+</body>
+</html>
